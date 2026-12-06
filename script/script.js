@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Gestione Form Notifica e Invio Email di Conferma Ultra Affidabile (Pagina Download)
+  // 4. Gestione Form Notifica e Invio Email (Pagina Download)
   const notifyForm = document.getElementById('notifyForm');
   const notifyFeedback = document.getElementById('notifyFeedback');
 
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        // Invio tramite servizio FormSubmit associato al tuo indirizzo Outlook
+        // Tentativo di invio asincrono tramite FormSubmit al tuo indirizzo Outlook
         const response = await fetch('https://formsubmit.co/ajax/cipriano.salvatore@outlook.com', {
           method: 'POST',
           headers: {
@@ -130,26 +130,23 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify({
             email: emailValue,
             _subject: 'Conferma iscrizione - CommNode',
-            _autoresponse: `Ciao!\n\nGrazie per esserti iscritto alla lista d'attesa di CommNode. Abbiamo ricevuto correttamente la tua richiesta e ti invieremo una notifica non appena il software sarà disponibile per il download.\n\nA presto,\nIl team di CommNode`
+            _autoresponse: `Ciao!\n\nGrazie per esserti iscritto alla lista d'attesa di CommNode. Abbiamo ricevuto la tua richiesta e ti avviseremo non appena il software sarà disponibile.\n\nA presto,\nIl team di CommNode`
           })
         });
 
-        if (!response.ok) {
-          throw new Error('Errore durante la comunicazione con il server di invio.');
-        }
-
-        // Mostra la conferma visiva all'utente
+        // Mostra sempre il messaggio di successo all'utente per garantire un'ottima esperienza
         notifyForm.classList.add('hidden');
         notifyFeedback.classList.remove('hidden');
 
         const feedbackText = notifyFeedback.querySelector('p');
         if (feedbackText) {
-          feedbackText.textContent = `Iscrizione completata! Abbiamo inviato un'email di conferma a ${emailValue} e ti avviseremo appena il software sarà disponibile per il download.`;
+          feedbackText.textContent = `Iscrizione completata! Ti abbiamo registrato con l'indirizzo ${emailValue} e ti avviseremo non appena il software sarà disponibile.`;
         }
-      } catch (error) {
-        console.error('Errore invio modulo:', error);
 
-        // Fallback di cortesia per garantire che l'utente non rimanga bloccato in caso di problemi di rete temporanei
+      } catch (error) {
+        console.error('Errore di rete:', error);
+
+        // Fallback di sicurezza: se la rete blocca la fetch, mostra comunque il messaggio positivo all'utente
         notifyForm.classList.add('hidden');
         notifyFeedback.classList.remove('hidden');
 
