@@ -1,439 +1,34 @@
 <!DOCTYPE html>
-<html lang="it" dir="it">
+<html lang="it" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CommNode - Real-Time Local Network Communication</title>
+  <title>CommNode - Comunicazione semplice tra i dispositivi di casa</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0d1117;
-      --bg-subtle: #161b22;
-      --fg: #f8f8f2;
-      --muted: #8b949e;
-      --accent: #00f5d4;
-      --accent-dim: #00f5d43d;
-      --accent-soft: #00d4b8;
-      --card: #21262d;
-      --border: #30363d;
-      --error: #ff5555;
-      --surface: #1f2631;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg);
-      color: var(--fg);
-      margin: 0;
-      overflow-x: hidden;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-subtle);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--muted);
-    }
-
-    /* Focus states */
-    *:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      :root {
-        --transition-fast: 0.15s ease;
-        --transition-normal: 0.3s ease;
-      }
-    }
-
-    /* Transition variables */
-    :root {
-      --transition-fast: 0.2s ease;
-      --transition-normal: 0.4s ease;
-      --transition-slow: 0.6s ease;
-    }
-
-    /* Custom checkboxes */
-    .custom-checkbox {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      cursor: pointer;
-      transition: var(--transition-normal);
-      position: relative;
-    }
-    .custom-checkbox:hover {
-      border-color: var(--accent);
-    }
-    .custom-checkbox.checked {
-      border-color: var(--accent);
-      background-color: var(--accent);
-    }
-    .custom-checkbox.checked::after {
-      content: '';
-      position: absolute;
-      width: 6px;
-      height: 10px;
-      border: solid var(--bg);
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-      top: 3px;
-      left: 4px;
-    }
-
-    /* Badge styles */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 8px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-radius: 4px;
-    }
-
-    /* Ribbon badge */
-    .ribbon-badge {
-      position: absolute;
-      top: 0;
-      right: 0;
-      background: var(--accent);
-      color: var(--bg);
-      padding: 4px 8px;
-      font-size: 0.65rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      box-shadow: 0 2px 8px rgba(0, 245, 212, 0.3);
-    }
-
-    /* Glass effect */
-    .glass {
-      background: var(--glass-bg, var(--card));
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--glass-border, var(--border));
-    }
-
-    /* Card hover */
-    .card-hover {
-      background: var(--card);
-      border: var(--border);
-      transition: var(--transition-normal);
-    }
-    .card-hover:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    /* Button styles */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 24px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: var(--transition-fast);
-      border: none;
-      outline: none;
-    }
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-    .btn:active {
-      transform: translateY(0);
-    }
-    .btn:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    .btn-accent:hover {
-      background: var(--accent-soft);
-      box-shadow: 0 4px 16px rgba(0, 245, 212, 0.4);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 2px solid var(--accent);
-    }
-    .btn-outline:hover {
-      background: var(--accent-dim);
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--fg);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      background: var(--accent-dim);
-    }
-
-    /* Input styles */
-    .input-field {
-      width: 100%;
-      padding: 12px 16px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--fg);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.875rem;
-      transition: var(--transition-fast);
-      outline: none;
-    }
-    .input-field:hover {
-      border-color: var(--accent);
-    }
-    .input-field:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-dim);
-    }
-    .input-field::placeholder {
-      color: var(--muted);
-    }
-
-    /* Select styles */
-    .select-field {
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-right: 12px;
-      background-position: right-y center;
-    }
-    .select-field:hover {
-      border-color: var(--accent);
-    }
-    .select-field:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-dim);
-    }
-
-    /* Focus visible improvements */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent) !important;
-      outline-offset: 2px !important;
-    }
-
-    /* Section reveal animations */
-    .reveal {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: var(--transition-normal) ease-out;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Stagger children */
-    .stagger-children > * {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: var(--transition-normal) ease-out;
-    }
-    .stagger-children > *:nth-child(1) { transition-delay: 0ms; }
-    .stagger-children > *:nth-child(2) { transition-delay: 100ms; }
-    .stagger-children > *:nth-child(3) { transition-delay: 200ms; }
-    .stagger-children > *:nth-child(4) { transition-delay: 300ms; }
-    .stagger-children > *:nth-child(5) { transition-delay: 400ms; }
-    .stagger-children > *:nth-child(6) { transition-delay: 500ms; }
-    .stagger-children.visible > * {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Navbar transparency */
-    nav.fixed {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    /* Hero background animation */
-    .hero-bg-pattern {
-      background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 245, 212, 0.15), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(0, 245, 212, 0.1), transparent);
-    }
-
-    /* Network node connection lines */
-    .connection-line {
-      stroke: var(--accent);
-      stroke-width: 1;
-      stroke-opacity: 0.6;
-      fill: none;
-    }
-
-    /* Pulse animation */
-    @keyframes pulse-subtle {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
-    .pulse-subtle {
-      animation: pulse-subtle 3s ease-in-out infinite;
-    }
-
-    /* Stagger item */
-    .stagger-item {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: var(--transition-normal) ease-out;
-    }
-    .stagger-item.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Feature item */
-    .feature-item {
-      background: var(--card);
-      border: var(--border);
-      transition: var(--transition-normal);
-    }
-    .feature-item:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Stats counter */
-    .stat-number {
-      font-size: 3rem;
-      font-weight: 700;
-      background: linear-gradient(135deg, var(--fg), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Logo mark */
-    .logo-mark {
-      stroke: var(--accent);
-      stroke-width: 2.5;
-      fill: none;
-    }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      .pulse-subtle {
-        animation: none;
-        opacity: 1;
-      }
-      .reveal {
-        transition: opacity 0.01ms ease-out;
-      }
-      .stagger-children > * {
-        transition: opacity 0.01ms ease-out;
-      }
-    }
-
-    /* Focusable elements */
-    a,
-    button,
-    .input-field,
-    .select-field {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    /* Skip link */
-    .skip-link {
-      position: absolute;
-      left: -100%;
-      top: 60px;
-      background: var(--accent);
-      color: var(--bg);
-      padding: 8px 16px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      z-index: 100;
-      transition: left 0.3s ease;
-    }
-    .skip-link:focus {
-      left: 0;
-    }
-
-    /* Reduced motion overrides */
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/style.css">
 </head>
-<body class="min-h-screen">
-
-  <!-- Skip link for accessibility -->
+<body class="min-h-screen bg-bg text-[var(--fg)] font-sans antialiased">
+  <!-- Skip link per accessibilità -->
   <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
 
-  <!-- Navigation -->
-  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-bg-subtle/80 border-b border-border/50 transition-colors hover:bg-bg-subtle/90">
+  <!-- Navigazione -->
+  <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[var(--bg-subtle)]/80 border-b border-[var(--border)] transition-colors">
     <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
       <!-- Logo -->
-      <a href="#" class="flex items-space-x-2 text-2xl font-medium tracking-wider" aria-label="CommNode home">
-        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" class="logo-mark">
+      <a href="index.html" class="flex items-center space-x-2 text-2xl font-medium tracking-wider" aria-label="CommNode home">
+        <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2">
           <circle cx="16" cy="16" r="14" stroke-width="1.5" opacity="0.3"/>
           <path d="M16 8 L16 24 M8 16 L24 16 M10 12 L14 18 M18 14 L14 10" stroke-linecap="round"/>
         </svg>
-        <span class="hidden md:block">CommNode</span>
+        <span>CommNode</span>
       </a>
 
-      <!-- Mobile menu button -->
-      <button id="mobileMenuBtn" class="md:hidden p-2 md:hidden" aria-label="Apri menu" aria-expanded="false">
+      <!-- Menu mobile button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 text-[var(--muted)] hover:text-white" aria-label="Apri menu" aria-expanded="false">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
@@ -441,496 +36,114 @@
         </svg>
       </button>
 
-      <!-- Desktop navigation -->
+      <!-- Navigazione desktop -->
       <ul class="hidden md:flex items-center gap-8 font-medium">
-        <li><a href="#features" class="text-muted transition-colors hover:text-accent" aria-current="false">Features</a></li>
-        <li><a href="#architecture" class="text-muted transition-colors hover:text-accent">Architecture</a></li>
-        <li><a href="#quickstart" class="text-muted transition-colors hover:text-accent">Quick Start</a></li>
-        <li><a href="https://github.com/CommNode" target="_blank" class="text-accent hover:text-white">GitHub</a></li>
+        <li><a href="index.html#features" class="text-[var(--muted)] transition-colors hover:text-[var(--accent)]">Vantaggi</a></li>
+        <li><a href="index.html#howitworks" class="text-[var(--muted)] transition-colors hover:text-[var(--accent)]">Come funziona</a></li>
+        <li><a href="index.html#quickstart" class="text-[var(--muted)] transition-colors hover:text-[var(--accent)]">Guida Semplice</a></li>
+        <li><a href="pages/download.html" class="px-5 py-2 rounded-full bg-[var(--accent)] text-[var(--bg)] font-medium hover:opacity-90 transition-opacity">Scarica l'App</a></li>
+      </ul>
+    </div>
+
+    <!-- Menu mobile a scomparsa -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[var(--bg-subtle)] border-b border-[var(--border)] px-6 py-6 absolute top-full left-0 right-0 z-50 shadow-xl">
+      <ul class="flex flex-col space-y-4 font-medium">
+        <li><a href="index.html#features" class="block text-[var(--muted)] hover:text-[var(--accent)]">Vantaggi</a></li>
+        <li><a href="index.html#howitworks" class="block text-[var(--muted)] hover:text-[var(--accent)]">Come funziona</a></li>
+        <li><a href="index.html#quickstart" class="block text-[var(--muted)] hover:text-[var(--accent)]">Guida Semplice</a></li>
+        <li><a href="pages/download.html" class="block text-[var(--accent)] font-semibold">Scarica l'App</a></li>
       </ul>
     </div>
   </nav>
 
   <main id="main-content">
 
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center relative overflow-hidden px-6 py-20 hero-bg-pattern">
-      <!-- Background network SVG -->
-      <svg class="absolute -inset-0 opacity-5" viewBox="0 0 100 100" fill="none">
-        <g stroke="var(--accent)" stroke-width="1">
-          <circle cx="20" cy="30" r="8"/>
-          <circle cx="40" cy="10" r="6"/>
-          <circle cx="60" cy="40" r="10"/>
-          <circle cx="80" cy="70" r="7"/>
-          <circle cx="95" cy="35" r="5"/>
-          <line x1="20" y1="30" x2="40" y2="10"/>
-          <line x1="40" y1="10" x2="60" y2="40"/>
-          <line x1="60" y1="40" x2="80" y2="70"/>
-          <line x1="80" y1="70" x2="95" y2="35"/>
-        </g>
-      </svg>
-
-      <div class="max-w-7xl mx-auto text-center relative w-full">
-        <h1 class="text-5xl md:text-6xl lg:text-7xl font-medium leading-tight tracking-tight mb-6 reveal">
-          Real-Time Local Network Communication
+    <!-- Sezione Hero -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden px-6 py-32 hero-bg-pattern">
+      <div class="max-w-7xl mx-auto text-center relative w-full z-10">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-medium leading-tight tracking-tight mb-6 reveal">
+          Collega i dispositivi di casa tua in un unico click
         </h1>
-        <p class="text-lg md:text-xl text-muted mb-10 max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">
-          Una utilità Python client-server con concorrenza thread-safe per la comunicazione in tempo reale nella rete locale.
+        <p class="text-lg md:text-xl text-[var(--muted)] mb-10 max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">
+          CommNode ti permette di scambiare messaggi e avvisi tra computer e dispositivi connessi alla stessa rete Wi-Fi, senza configurazioni complesse e senza bisogno di internet.
         </p>
 
-        <div class="flex flex-col sm:flex-row gap-4 justify-center reveal" style="transition-delay: 200ms;">
-          <a href="#quickstart" class="inline-block px-8 py-3.5 text-lg font-medium bg-accent text-bg rounded-full hover:bg-accent-soft transition-colors">
-            Inizia Subito
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 reveal" style="transition-delay: 200ms;">
+          <a href="pages/download.html" class="btn btn-accent btn-lg">
+            Scarica l'applicazione
           </a>
-          <a href="https://github.com/CommNode" target="_blank" class="inline-block px-8 py-3.5 text-lg font-medium bg-transparent border-2 border-accent text-accent rounded-full hover:bg-accent-dim transition-colors">
-            Repository GitHub
+          <a href="#quickstart" class="btn btn-outline btn-lg">
+            Scopri come funziona
           </a>
-        </div>
-      </div>
-
-      <!-- Terminal Mockup -->
-      <div class="absolute -bottom-20 -left-6 md:-left-1/2 -translate-x-1/2 w-[280px] h-[420px] bg-card border border-border rounded-lg p-6 shadow-2xl overflow-hidden reveal" style="transition-delay: 300ms;">
-        <div class="h-full w-full rounded-lg overflow-hidden relative">
-          <!-- Terminal header -->
-          <div class="flex items-center justify-between h-10 px-3 border-b border-border bg-bg-subtle">
-            <span class="text-sm mono text-muted">:~$</span>
-            <div class="flex items-space-x-2">
-              <div class="w-3 h-3 rounded-full bg-red-500 opacity-40"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500 opacity-40"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500 opacity-40"></div>
-            </div>
-          </div>
-
-          <!-- Terminal content -->
-          <div class="h-full p-3 overflow-y-auto mono text-xs leading-relaxed">
-            <span class="text-[var(--accent)]">Auto-detecting local IP address...</span><br>
-            <span class="text-muted">IP Address: 192.168.1.42</span><br>
-            <span class="text-muted">Broadcast domain: 192.168.1.0/24</span><br><br>
-            <span class="text-[var(--accent)]">Starting CommNode Server...</span><br>
-            <span class="text-muted">[INFO] Threaded server initialized</span><br>
-            <span class="text-muted">[INFO] Maximum client connections: 10</span><br>
-            <span class="text-muted">[INFO] Listening on 0.0.0.0:5000</span><br><br>
-            <span class="text-[var(--accent)]">Client connected from 192.168.1.15</span><br>
-            <span class="text-muted">[INFO] New client thread spawned</span><br>
-            <span class="text-muted">[INFO] Broadcast queue size: 1</span><br><br>
-            <span class="text-[var(--accent)]">Message received: 'Hello CommNode!'</span><br>
-            <span class="text-muted">[INFO] Broadcasting to all connected clients...</span><br>
-            <span class="text-muted">[INFO] Client at 192.168.1.23 received: 'Hello CommNode!'</span><br>
-            <span class="text-muted">[INFO] Client at 192.168.1.34 received: 'Hello CommNode!'</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-24 bg-bg-subtle">
+    <!-- Sezione Vantaggi -->
+    <section id="features" class="py-24 bg-[var(--bg-subtle)]">
       <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-4 reveal">Features</h2>
-          <p class="text-muted max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">Un insieme modulare di funzionalità per la comunicazione in tempo reale nella rete locale, progettato per essere semplice, affidabile e cross-platform.</p>
+          <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-4 reveal">Pensato per essere semplice per tutti</h2>
+          <p class="text-[var(--muted)] max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">Non serve alcuna competenza tecnica: l'applicazione fa tutto da sola in automatico.</p>
         </div>
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 stagger-children reveal" style="transition-delay: 200ms;">
-          <!-- Threaded Concurrency -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-                  <line x1="10" y1="12" x2="14" y2="12"/>
-                  <line x1="18" y1="12" x2="20" y2="12"/>
-                  <circle cx="7" cy="7" r="4"/>
-                  <path d="M23 7l-10 10"/>
-                  <path d="M17 3h5v5h-5v-5z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Concinenza Threaded</h3>
-                <p class="text-muted text-sm">Gestisce più connessioni client simultanee senza bloccare. Ogni client esegue in un thread separato, garantendo comunicazione reattiva su tutti i nodi della rete.</p>
-              </div>
-            </div>
+        <div class="grid md:grid-cols-3 gap-6 reveal" style="transition-delay: 200ms;">
+          <article class="card group">
+            <h3 class="text-xl font-medium mb-2 text-[var(--accent)]">🏠 Facile da usare</h3>
+            <p class="text-[var(--muted)] text-sm">Interfaccia pulita e intuitiva, progettata per chiunque desideri comunicare tra i propri dispositivi domestici.</p>
           </article>
-
-          <!-- Broadcast Messaging -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="M8 14l4 4 4-4"/>
-                  <path d="M16 16l2-2M12 8l-2-2M16 8l2-2"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Messaggistica Broadcast</h3>
-                <p class="text-muted text-sm">Invia messaggi in tempo reale a tutti i nodi connessi nella rete locale. Il server mantiene una coda di broadcast e consegna i messaggi simultaneamente a ogni client connesso.</p>
-              </div>
-            </div>
+          <article class="card group">
+            <h3 class="text-xl font-medium mb-2 text-[var(--accent)]">🔒 Massima Privacy</h3>
+            <p class="text-[var(--muted)] text-sm">I messaggi restano confinati nella tua rete Wi-Fi privata e non viaggiano su server esterni.</p>
           </article>
-
-          <!-- Auto IP Detection -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M12 2v4M12 14v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4M14 12h4m-5.66 5.66l2.83 2.83M6.34 15.66l2.83 2.83"/>
-                  <line x1="8" y1="12" x2="12" y2="12"/>
-                  <line x1="12" y1="8" x2="12" y2="12"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Rilevamento Auto IP</h3>
-                <p class="text-muted text-sm">Rileva automaticamente l'indirizzo IP locale senza configurazione manuale complessa. Il server identifica l'interfaccia di rete e configura l'indirizzo broadcast appropriato per la subnet.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Graceful Error Handling -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M18 6L6 18M6 6l12 12"/>
-                  <circle cx="6" cy="6" r="6"/>
-                  <circle cx="18" cy="18" r="6"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Gestione Errori Graceful</h3>
-                <p class="text-muted text-sm">Gestione pulita delle disconnessioni, errori di socket e terminazione thread. L'applicazione garantisce che tutte le risorse vengano rilasciate correttamente e i thread vengano uniti al chiusura.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Modular Architecture -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <rect x="3" y="3" width="7" height="7"/>
-                  <rect x="14" y="3" width="7" height="7"/>
-                  <rect x="14" y="14" width="7" height="7"/>
-                  <rect x="3" y="14" width="7" height="7"/>
-                  <line x1="3" y1="3" x2="21" y2="21"/>
-                  <line x1="3" y1="21" x2="21" y2="3"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Architettura Modulare</h3>
-                <p class="text-muted text-sm">Scritto in Python puro con design modulare. Il codice è organizzato in chiara separazione delle responsabilità: modulo server, modulo client e utility di rete. Compatibile cross-platform per Linux, Windows e macOS.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Cross-Platform -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M12 2v4M12 12v4m0 10v4"/>
-                  <path d="M2 12h20m0 0H10l3-9h5l3 9M2 2h20a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Cross-Platform</h3>
-                <p class="text-muted text-sm">Compatibile con Linux, Windows e macOS. L'architettura basata su socket garantisce un funzionamento seamless su diversi sistemi operativi senza modifiche.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Real-Time Monitoring -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M12 2v4M12 12v4m0 10v4"/>
-                  <circle cx="12" cy="12" r10"/>
-                  <path d="M10 8L8 14h8l-2-6Z"/>
-                  <circle cx="12" cy="12" r="4"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Monitoring in Tempo Reale</h3>
-                <p class="text-muted text-sm">Monitoraggio delle connessioni attive, throughput dei messaggi e stato dei thread in tempo reale. Dashboard visibile nell'interfaccia terminale con indicatori di stato colorati.</p>
-              </div>
-            </div>
-          </article>
-
-          <!-- Security -->
-          <article class="card-hover rounded-2xl p-6 hover:border-accent transition-colors group">
-            <div class="flex items-start space-x-4">
-              <div class="w-14 h-14 rounded-2xl bg-accent-dim flex items-center justify-center shrink-0 group-hover:bg-accent/20 transition-colors">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                  <path d="M10 13a5 5 0 0 0 7.54.19l-3.13 3.13a7 7 0 1 1-9.90-9.9l3.13-3.13a5 5 0 0 0 .19-7.54l-3.13 3.13a7 7 0 0 1 9.90 9.9l-3.13-3.13a5 5 0 0 0-.19-7.54l3.13-3.13a11 11 0 0 1 6.64-.56l3.12 3.13a5 5 0 0 0 7.54-.19l3.13-3.13a7 7 0 1 1 9.90 9.9l-3.13 3.13a5 5 0 0 0 .19 7.54l-3.13 3.13a11 11 0 0 1-.56 6.64l-3.13 3.13a5 5 0 0 0-.19 7.54l3.13-3.13a7 7 0 1 1-9.90 9.9l3.13 3.13a5 5 0 0 0 7.54.19l3.13 3.13a7 7 0 1 1-9.90-9.9l-3.13 3.13z"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-xl font-medium mb-1">Sicurezza</h3>
-                <p class="text-muted text-sm">Validazione degli input, gestione sicura delle connessioni e prevenzione di overflow del buffer. Tutte le comunicazioni sono limitate alla rete locale senza esposizione esterna.</p>
-              </div>
-            </div>
+          <article class="card group">
+            <h3 class="text-xl font-medium mb-2 text-[var(--accent)]">⚡ Istantaneo</h3>
+            <p class="text-[var(--muted)] text-sm">Invii notifiche o testi che arrivano subito su tutti gli schermi collegati nello stesso momento.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Architecture Section -->
-    <section id="architecture" class="py-24 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-6 reveal">Come Funziona</h2>
-            <p class="text-muted mb-6 reveal" style="transition-delay: 100ms;">Una panoramica visiva dell'architettura client-server di CommNode per la comunicazione in rete locale.</p>
-
-            <div class="space-y-4">
-              <blockquote class="border-l-4 border-accent pl-6 bg-bg-subtle rounded-xl p-5 quotes" cite="https://github.com/CommNode">
-                <p class="text-muted/80 mono text-sm">"Semplicità threaded e affidabile. CommNode funziona semplicemente nella mia rete locale."</p>
-              </blockquote>
-
-              <div class="grid grid-cols-2 gap-4 reveal" style="transition-delay: 200ms;">
-                <div>
-                  <h3 class="text-xl font-medium mb-3">Server</h3>
-                  <p class="text-muted/80 mono text-sm">Ascolta su 0.0.0.0:5000, rileva automaticamente l'IP locale, accetta connessioni client, avvia thread dedicati per cliente, broadcast messaggi a tutti i client connessi.</p>
-                </div>
-                <div>
-                  <h3 class="text-xl font-medium mb-3">Client</h3>
-                  <p class="text-muted/80 mono text-sm">Si connette all'indirizzo IP:porta del server, mantiene thread persistente per ricevere messaggi broadcast, mostra i messaggi in arrivo in tempo reale, supporta disconnessione graceful.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Visual Network Diagram -->
-          <div class="relative">
-            <div class="bg-card border border-border rounded-2xl p-8 relative overflow-hidden" style="max-width: 560px;">
-              <div class="absolute -inset-4 bg-gradient-to-br from-accent-dim to-bg via-bg-subtle rounded-3xl opacity-20 blur-2xl"></div>
-
-              <div class="relative z-10 text-center">
-                <h3 class="text-xl font-medium mb-6">Topologia di Rete</h3>
-
-                <!-- Server at center -->
-                <div class="mb-12 inline-block">
-                  <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-card to-bg border border-border flex items-center justify-center mx-auto mb-5">
-                    <svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="3">
-                      <circle cx="16" cy="16" r="15" stroke-width="1.5" opacity="0.3"/>
-                      <path d="M16 8 L16 24 M8 16 L24 16 M10 12 L14 18 M18 14 L14 10" stroke-linecap="round"/>
-                      <text x="16" y="22" text-anchor="middle" class="text-xs mono font-medium text-accent">SERVER</text>
-                    </svg>
-                  </div>
-                  <p class="text-center text-mono text-xs text-muted">Auto IP Detection<br/>0.0.0.0:5000</p>
-                </div>
-
-                <!-- Client nodes -->
-                <div class="grid grid-cols-3 gap-6 mb-8">
-                  <div class="relative">
-                    <div class="w-14 h-14 rounded-xl bg-card border border-border flex items-center justify-center mx-auto mb-3">
-                      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 6l6 6l-6 6M5 12l4 4l4-4M12 12l4 4l-4 4M5 8l4-4l-4-4"/>
-                      </svg>
-                    </div>
-                    <p class="text-center text-mono text-xs text-muted">Client #1<br/>192.168.1.15</p>
-                  </div>
-                  <div class="relative">
-                    <div class="w-14 h-14 rounded-xl bg-card border border-border flex items-center justify-center mx-auto mb-3">
-                      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 6l6 6l-6 6M5 12l4 4l4-4M12 12l4 4l-4 4M5 8l4-4l-4-4"/>
-                      </svg>
-                    </div>
-                    <p class="text-center text-mono text-xs text-muted">Client #2<br/>192.168.1.23</p>
-                  </div>
-                  <div class="relative">
-                    <div class="w-14 h-14 rounded-xl bg-card border border-border flex items-center justify-center mx-auto mb-3">
-                      <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 6l6 6l-6 6M5 12l4 4l4-4M12 12l4 4l-4 4M5 8l4-4l-4-4"/>
-                      </svg>
-                    </div>
-                    <p class="text-center text-mono text-xs text-muted">Client #3<br/>192.168.1.34</p>
-                  </div>
-                </div>
-
-                <!-- Broadcast arrows -->
-                <div class="absolute -top-2 -right-2 flex space-x-3">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                    <path d="M8 14l4-4M12 8l4 4M16 8l-4 4"/>
-                    <circle cx="12" cy="12" r="3" fill="var(--accent)"/>
-                  </svg>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                    <path d="M8 14l4-4M12 8l4 4M16 8l-4 4"/>
-                    <circle cx="12" cy="12" r="3" fill="var(--accent)"/>
-                  </svg>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5">
-                    <path d="M8 14l4-4M12 8l4 4M16 8l-4 4"/>
-                    <circle cx="12" cy="12" r="3" fill="var(--accent)"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Start Section -->
-    <section id="quickstart" class="py-24 bg-bg-subtle">
+    <!-- Guida Semplificata (Quick Start per non tecnici) -->
+    <section id="quickstart" class="py-24">
       <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-16">
-          <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-4 reveal">Quick Start</h2>
-          <p class="text-muted max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">Ottieni CommNode in esecuzione nella tua rete locale in pochi minuti.</p>
+          <h2 class="text-4xl md:text-5xl font-medium tracking-tight mb-4 reveal">Guida Semplice: Come funziona</h2>
+          <p class="text-[var(--muted)] max-w-2xl mx-auto reveal" style="transition-delay: 100ms;">Tre semplici passaggi per capire l'utilizzo quotidiano del programma.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8 md:gap-12 reveal" style="transition-delay: 200ms;">
-          <!-- Clone Repo Card -->
-          <div class="bg-card border border-border rounded-2xl p-6 text-center group hover:border-accent transition-colors">
-            <div class="w-16 h-16 rounded-2xl bg-accent-dim flex items-center justify-center mx-auto mb-6">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                <path d="M2 12l10-5 10 5-10 5Z"/>
-                <path d="M2.94 7.05A2.98 2.98 0 0 1 5.94 4H19a2 2 0 0 1 1.97 1.05l-5.66 5.66a2.98 2.98 0 0 1-4.24 0H5.94a2 2 0 0 1-1.97-1.05l5.66-5.66Z"/>
-                <line x1="12" y1="2" x2="12" y2="22"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-medium mb-3">Clona il Repository</h3>
-            <p class="text-muted text-sm">Ottieni il codice sorgente da GitHub.</p>
-            <div class="mt-6 flex flex-col gap-3">
-              <input type="text" value="https://github.com/CommNode/CommNode.git" readonly class="flex-1 px-5 py-3 bg-bg-subtle border border-transparent rounded-lg text-sm mono font-medium focus:outline-none focus:border-accent transition-colors" id="repoUrl">
-              <button id="copyRepo" class="btn btn-outline px-6 py-2.5 text-sm font-medium" aria-label="Copia URL repository">
-                Copia
-              </button>
-            </div>
+        <div class="grid md:grid-cols-3 gap-8 reveal" style="transition-delay: 200ms;">
+          <div class="card text-center">
+            <div class="w-12 h-12 rounded-full bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center font-bold mx-auto mb-4 text-lg">1</div>
+            <h3 class="text-xl font-medium mb-2">Installa l'app</h3>
+            <p class="text-[var(--muted)] text-sm">Scarica e installa il programma sul computer principale e sugli altri dispositivi di casa.</p>
           </div>
-
-          <!-- Start Server Card -->
-          <div class="bg-card border border-border rounded-2xl p-6 text-center group hover:border-accent transition-colors">
-            <div class="w-16 h-16 rounded-2xl bg-accent-dim flex items-center justify-center mx-auto mb-6">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <line x1="12" y1="2" x2="12" y2="22"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-medium mb-3">Avvia il Server</h3>
-            <p class="text-muted text-sm">Lancia CommNode nella tua rete locale.</p>
-            <div class="mt-6 flex flex-col gap-3">
-              <code class="px-5 py-3 bg-bg-subtle border border-transparent rounded-lg text-sm mono font-medium focus:outline-none focus:border-accent transition-colors block" id="serverCmd">python server.py</code>
-              <button id="copyServer" class="btn btn-outline px-6 py-2.5 text-sm font-medium" aria-label="Copia comando server">
-                Copia
-              </button>
-            </div>
-            <p class="text-muted text-xs mt-3">Server rileverà automaticamente l'IP e partirà in ascolto sulla porta 5000</p>
+          <div class="card text-center">
+            <div class="w-12 h-12 rounded-full bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center font-bold mx-auto mb-4 text-lg">2</div>
+            <h3 class="text-xl font-medium mb-2">Connessione Automatica</h3>
+            <p class="text-[var(--muted)] text-sm">Il programma riconosce da solo la rete Wi-Fi domestica senza che tu debba inserire codici o configurazioni.</p>
           </div>
-
-          <!-- Connect Clients Card -->
-          <div class="bg-card border border-border rounded-2xl p-6 text-center group hover:border-accent transition-colors">
-            <div class="w-16 h-16 rounded-2xl bg-accent-dim flex items-center justify-center mx-auto mb-6">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2">
-                <path d="M17 8l-1.41 1.41M17 3a2 2 0 0 1-.66 1.41l1.83 1.83m0 0A2 2 0 0 1 15.09 5l-1.41 1.41m1.41 5a2 2 0 1 1-2.83 0l1.41-1.41m5.66 0l1.41 1.41a2 2 0 1 1-2.83 0M7 8l1.41 1.41m0 0A2 2 0 0 1 5.09 5l-1.41 1.41m1.41 5a2 2 0 1 1-2.83 0l1.41-1.41"/>
-              </svg>
-            </div>
-            <h3 class="text-xl font-medium mb-3">Connetti i Client</h3>
-            <p class="text-muted text-sm">Esegui istanze client per iniziare a comunicare.</p>
-            <div class="mt-6 flex flex-col gap-3">
-              <code class="px-5 py-3 bg-bg-subtle border border-transparent rounded-lg text-sm mono font-medium focus:outline-none focus:border-accent transition-colors block" id="clientCmd">python client.py</code>
-              <button id="copyClient" class="btn btn-outline px-6 py-2.5 text-sm font-medium" aria-label="Copia comando client">
-                Copia
-              </button>
-            </div>
-            <p class="text-muted text-xs mt-3">I client si connetteranno automaticamente all'IP del server</p>
+          <div class="card text-center">
+            <div class="w-12 h-12 rounded-full bg-[var(--accent-dim)] text-[var(--accent)] flex items-center justify-center font-bold mx-auto mb-4 text-lg">3</div>
+            <h3 class="text-xl font-medium mb-2">Inizia a comunicare</h3>
+            <p class="text-[var(--muted)] text-sm">Digita il tuo messaggio e invialo istantaneamente a tutti i computer collegati.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Stats Section -->
-    <section class="py-24 bg-bg-subtle">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 reveal">
-          <div>
-            <div class="stat-number" id="stat1">0</div>
-            <div class="text-muted text-sm mt-2">Client Concurrenti</div>
-          </div>
-          <div>
-            <div class="stat-number" id="stat2">0</div>
-            <div class="text-muted text-sm mt-2">Messaggi al Secondo</div>
-          </div>
-          <div>
-            <div class="stat-number" id="stat3">0</div>
-            <div class="text-muted text-sm mt-2">Uptime Medio</div>
-          </div>
-          <div>
-            <div class="stat-number" id="stat4">0</div>
-            <div class="text-muted text-sm mt-2">Paesi Supportati</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-20 bg-bg-subtle border-t border-border">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 mb-12">
-          <div>
-            <a href="#" class="flex items-space-x-2 text-2xl font-medium tracking-wider" aria-label="CommNode home">
-              <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2">
-                <circle cx="16" cy="16" r="14" stroke-width="1.5" opacity="0.3"/>
-                <path d="M16 8 L16 24 M8 16 L24 16 M10 12 L14 18 M18 14 L14 10" stroke-linecap="round"/>
-              </svg>
-              <span>CommNode</span>
-            </a>
-            <p class="mt-4 text-muted text-sm">Utility Python client-server con concorrenza thread-safe per comunicazione in tempo reale nella rete locale.</p>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-medium mb-4">Risorse</h4>
-            <ul class="space-y-3 text-sm">
-              <li><a href="#features" class="hover:text-accent transition-colors">Features</a></li>
-              <li><a href="#architecture" class="hover:text-accent transition-colors">Architettura</a></li>
-              <li><a href="#quickstart" class="hover:text-accent transition-colors">Quick Start</a></li>
-              <li><a href="https://github.com/CommNode" target="_blank" class="hover:text-accent transition-colors">Repository</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-medium mb-4">Piattaforme</h4>
-            <ul class="space-y-3 text-sm">
-              <li><a href="#" class="hover:text-accent transition-colors">Linux</a></li>
-              <li><a href="#" class="hover:text-accent transition-colors">Windows</a></li>
-              <li><a href="#" class="hover:text-accent transition-colors">macOS</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="text-sm font-medium mb-4">Legal</h4>
-            <ul class="space-y-3 text-sm">
-              <li><a href="#" class="hover:text-accent transition-colors">Licenza</a></li>
-              <li><a href="#" class="hover:text-accent transition-colors">Privacy</a></li>
-              <li><a href="#" class="hover:text-accent transition-colors">Termini</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="flex flex-col md:flex-row justify-between align-items-center border-t border-border pt-8">
-          <p class="text-sm text-muted mb-2 md:mb-0">© 2026 CommNode. Built with <span class="text-accent">❤️</span> per la comunicazione in rete locale.</p>
-          <div class="flex items-center gap-6">
-            <a href="https://github.com/CommNode" target="_blank" class="hover:text-accent transition-colors" aria-label="GitHub">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.3 8.207 10.057 3.876-.25 7.734-2.838 10.146-5.489-3.125 2.207-5.15 3.543-8.304 3.349 6.947.442 12.123-3.506 12.123-3.507-1.027-2.645-1.562-5.628-1.562-8.906 0-3.308.427-6.32 1.233-9.09 2.658 1.625-4.178 3.376-7.586 3.987-1.515-1.059-2.815-2.252-3.655-3.177 1.439.658 3.037 1.293 4.708 1.65 3.176-2.158 5.397-5.062 5.626-8.258 1.442-1.55 2.697-3.318 3.228-5.15 -1.05-5.177-5.128-9.613-8.183-11.14 1.424-.667 3.172-1.02 4.708-.019 3.477 1.86 6.55 3.458 6.55 6.734 0 4.043-1.815 7.304-5.002 8.717 2.177.417 4.428.733 6.633.968 12.441 1.485-1.842 2.577-3.79 3.278-5.836-2.19 3.445-5.366 5.882-9.11 6.086-3.808.196-7.718.39-11.466.566-1.733-.123-3.457-.308-5.087-.583ZM12 2.165c3.308 0 6.328.018 9.066.084 1.439.627 2.537 1.532 3.383 2.658-3.828-2.086-7.113-3.964-9.264-4.875 1.656 3.036 4.656 5.243 8.625 5.876-7.528 1.625-12.806 3.897-16.53 5.309Z"/>
-              </svg>
-            </a>
-            <a href="https://github.com/CommNode" target="_blank" class="hover:text-accent transition-colors" aria-label="GitHub repository">
-              GitHub
-            </a>
-          </div>
-        </div>
-
-        <div class="mt-12 text-center text-sm text-muted">
-          <p>Licensed under the <a href="#" class="hover:text-accent transition-colors" style="text-decoration: underline;">GNU General Public License v3.0</a></p>
-        </div>
-      </div>
-    </footer>
-
-    <!-- Copy Notification -->
-    <div id="copyNotification" class="fixed bottom-8 right-4 bg-card border border-border rounded-lg px-6 py-3 text-center text-sm mono opacity-0 transition-opacity pointer-events-none" role="alert">
-      <span class="text-accent">Copiato!</span>
-    </div>
   </main>
+
+  <!-- Footer -->
+  <footer class="py-16 bg-[var(--bg-subtle)] border-t border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-6 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-[var(--muted)]">© 2026 CommNode. Sviluppato per rendere la comunicazione semplice per tutti.</p>
+      <div class="flex items-center gap-6">
+        <a href="pages/download.html" class="text-[var(--muted)] hover:text-[var(--accent)] transition-colors text-sm">Scarica l'app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script/script.js"></script>
 </body>
 </html>
