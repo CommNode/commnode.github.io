@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Specifica dove si trova la sitemap per facilitare la scansione
+Sitemap: https://commnode.github.io/sitemap.xml
