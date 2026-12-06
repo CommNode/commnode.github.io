@@ -1,0 +1,27 @@
+{
+  "name": "commnode",
+  "version": "1.0.0",
+  "description": "Official website and documentation for CommNode, a cross-platform Python client-server socket utility for real-time local network communication.",
+  "main": "script.js",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CommNode/commnode.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CommNode/commnode.github.io/issues"
+  },
+  "homepage": "https://github.com/CommNode/commnode.github.io#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
+  }
+}
