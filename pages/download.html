@@ -3,71 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Download - CommNode</title>
+    <title>Scarica CommNode — Prossimamente Disponibile</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style/style.css">
 </head>
-<body class="min-h-screen bg-bg text-[var(--fg)] font-sans antialiased flex flex-col justify-between">
-    <!-- Navigazione -->
-    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[var(--bg-subtle)]/80 border-b border-[var(--border)]">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="../index.html" class="flex items-center space-x-2 text-2xl font-medium tracking-wider">
-                <svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2">
-                    <circle cx="16" cy="16" r="14" stroke-width="1.5" opacity="0.3"/>
-                    <path d="M16 8 L16 24 M8 16 L24 16 M10 12 L14 18 M18 14 L14 10" stroke-linecap="round"/>
-                </svg>
-                <span>CommNode</span>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[var(--accent)] selection:text-black">
+    <!-- Header Minimal -->
+    <header class="pt-6 px-6">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="../index.html" class="flex items-center gap-3 text-xl font-bold tracking-tight">
+                <div class="w-9 h-9 rounded-xl bg-[var(--accent-dim)] border border-[var(--accent)]/40 flex items-center justify-center text-[var(--accent)]">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4m0 12v4M2 12h4m12 0h4m-2.93-7.07-2.83 2.83m-8.48 8.48-2.83 2.83m0-14.14 2.83 2.83m8.48 8.48 2.83 2.83"/>
+                    </svg>
+                </div>
+                <span>Comm<span class="text-[var(--accent)]">Node</span></span>
             </a>
-            <a href="../index.html" class="text-sm text-[var(--muted)] hover:text-[var(--accent)] transition-colors">← Torna alla Home</a>
+
+            <a href="/index.html" class="btn-glass px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+                <span>←</span> Torna alla Home
+            </a>
         </div>
-    </nav>
+    </header>
 
-    <!-- Contenuto Principale: Download non disponibile -->
-    <main class="flex-grow flex items-center justify-center px-6 pt-32 pb-20">
-        <div class="max-w-xl mx-auto text-center card p-10 md:p-14 shadow-2xl border-[var(--border)]">
+    <!-- Sezione Centrale Dedicata -->
+    <main class="px-6 py-16 flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
 
-            <!-- Icona o Illustrazione di stato -->
-            <div class="w-20 h-20 rounded-2xl bg-[var(--accent-dim)] flex items-center justify-center mx-auto mb-6 text-[var(--accent)]">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
+        <div class="max-w-2xl w-full glass-card p-8 sm:p-14 text-center relative overflow-hidden shadow-2xl">
+            <!-- Bagliore decorativo -->
+            <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 bg-[var(--accent)]/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- Icona Radar Animata -->
+            <div class="w-20 h-20 rounded-full bg-[var(--accent-dim)] border border-[var(--accent)]/40 flex items-center justify-center mx-auto mb-8 text-[var(--accent)] node-pulse">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
             </div>
 
-            <span class="inline-block px-4 py-1.5 rounded-full bg-[var(--accent-dim)] text-[var(--accent)] font-medium text-xs mb-4 uppercase tracking-wider">
-            Prossimamente
-          </span>
+            <!-- Stato Rilascio -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                Download non ancora disponibile
+            </div>
 
-            <h1 class="text-3xl md:text-4xl font-semibold mb-4 tracking-tight">
-                L'applicazione è in arrivo
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 text-gradient">
+                Stiamo preparando il lancio ufficiale
             </h1>
 
-            <p class="text-[var(--muted)] text-base mb-8 leading-relaxed">
-                Stiamo perfezionando l'esperienza per renderla semplicissima e alla portata di tutti. Il download non è ancora disponibile, ma torneremo presto online con la prima versione ufficiale!
+            <p class="text-[var(--muted)] text-base sm:text-lg leading-relaxed mb-8">
+                Stiamo rifinendo gli ultimi dettagli affinché l'installazione sia immediata e alla portata di chiunque. A breve potrai scaricare CommNode direttamente da questa pagina.
             </p>
 
-            <!-- Form per avviso email (facoltativo e amichevole) -->
-            <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                <input type="email" placeholder="Inserisci la tua email" class="px-4 py-3 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-lg text-sm text-[var(--fg)] focus:outline-none focus:border-[var(--accent)] flex-grow" />
-                <button onclick="alert('Grazie per l\'interesse! Ti avviseremo appena l\'applicazione sarà disponibile.')" class="btn btn-accent btn-md whitespace-nowrap">
-                    Avvisami al lancio
-                </button>
+            <!-- Barra di avanzamento visiva -->
+            <div class="max-w-md mx-auto mb-10 text-left">
+                <div class="flex justify-between text-xs font-medium mb-2">
+                    <span class="text-white">Stato preparazione versione 1.0</span>
+                    <span class="text-[var(--accent)]">90% completato</span>
+                </div>
+                <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/10">
+                    <div class="h-full bg-gradient-to-r from-[var(--accent)] to-blue-500 rounded-full" style="width: 90%;"></div>
+                </div>
             </div>
 
-            <div class="mt-8">
-                <a href="../index.html" class="text-sm text-[var(--accent)] hover:underline">Torna alla pagina principale</a>
+            <!-- Piattaforme previste (disabilitate con eleganza) -->
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-10">
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                    <div class="text-sm font-semibold text-white">Windows</div>
+                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                    <div class="text-sm font-semibold text-white">macOS</div>
+                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
+                </div>
+                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                    <div class="text-sm font-semibold text-white">Linux</div>
+                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
+                </div>
             </div>
 
+            <!-- Form Avviso Lancio -->
+            <div class="border-t border-white/10 pt-8">
+                <p class="text-sm font-medium text-white mb-4">Vuoi sapere appena il download sarà attivo?</p>
+
+                <form id="notifyForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+                    <input
+                            type="email"
+                            required
+                            aria-label="Indirizzo email"
+                            placeholder="La tua email..."
+                            class="flex-grow bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-[var(--muted)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                    >
+                    <button type="submit" class="btn-glow px-6 py-3 rounded-xl text-sm whitespace-nowrap">
+                        Avvisami
+                    </button>
+                </form>
+
+                <!-- Box Conferma Dinamica collegato a script.js -->
+                <div id="notifyFeedback" role="status" aria-live="polite" class="hidden text-left bg-[var(--accent-dim)] border border-[var(--accent)]/40 rounded-2xl p-5 max-w-md mx-auto mt-2">
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-[var(--accent)] text-black flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">
+                            ✓
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-bold text-white mb-1">Iscrizione confermata!</h2>
+                            <p class="text-xs text-[var(--fg)]/90 leading-relaxed">
+                                Ti abbiamo registrato con successo! Ti invieremo un'email non appena il software sarà disponibile per il download.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="py-12 bg-[var(--bg-subtle)] border-t border-[var(--border)] text-center">
-        <p class="text-sm text-[var(--muted)]">© 2026 CommNode. Tutti i diritti riservati.</p>
+    <!-- Footer Minimal -->
+    <footer class="py-8 px-6 text-center text-xs text-[var(--muted)]">
+        © 2026 CommNode — Comunicazione locale semplice e sicura.
     </footer>
 
     <script src="../script/script.js"></script>

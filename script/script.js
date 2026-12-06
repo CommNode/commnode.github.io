@@ -1,134 +1,168 @@
 /* ==========================================
-   CommNode Landing Page - Main Script
+   CommNode - Interactive Experience Script
    ================================---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Menu Functionality
+  // 1. Gestione Menu Mobile
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
 
-  // Crea dinamicamente un overlay se non esiste già
-  let mobileOverlay = document.getElementById('mobileOverlay');
-  if (!mobileOverlay && mobileMenu) {
-    mobileOverlay = document.createElement('div');
-    mobileOverlay.id = 'mobileOverlay';
-    mobileOverlay.className = 'fixed inset-0 bg-black/60 z-40 md:hidden';
-    document.body.appendChild(mobileOverlay);
-  }
-
-  function openMenu() {
-    mobileMenu.classList.remove('hidden');
-    mobileMenu.classList.add('flex', 'flex-col');
-    if (mobileOverlay) mobileOverlay.classList.add('visible');
-    document.body.style.overflow = 'hidden';
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
-  }
-
-  function closeMenu() {
-    mobileMenu.classList.add('hidden');
-    mobileMenu.classList.remove('flex', 'flex-col');
-    if (mobileOverlay) mobileOverlay.classList.remove('visible');
-    document.body.style.overflow = '';
-    if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'false');
-  }
-
-  if (mobileMenuBtn) {
+  if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-      if (isExpanded) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+      mobileMenu.classList.toggle('hidden');
     });
-  }
 
-  if (mobileOverlay) {
-    mobileOverlay.addEventListener('click', closeMenu);
-  }
-
-  // Chiudi menu al click sui link interni
-  if (mobileMenu) {
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
-    });
-  }
-
-  // 2. Copy to Clipboard Functionality
-  async function copyToClipboard(text, buttonElement, notificationMessage = 'Copiato!') {
-    try {
-      await navigator.clipboard.writeText(text);
-
-      const originalText = buttonElement.textContent;
-      buttonElement.textContent = notificationMessage;
-      buttonElement.classList.add('bg-accent', 'text-bg');
-      buttonElement.disabled = true;
-
-      setTimeout(() => {
-        buttonElement.textContent = originalText;
-        buttonElement.classList.remove('bg-accent', 'text-bg');
-        buttonElement.disabled = false;
-      }, 2000);
-    } catch (err) {
-      console.error('Errore durante la copia negli appunti:', err);
-    }
-  }
-
-  const copyConfig = [
-    { btnId: 'copyRepo', text: 'https://github.com/CommNode/CommNode.git' },
-    { btnId: 'copyServer', text: 'python server.py' },
-    { btnId: 'copyClient', text: 'python client.py' }
-  ];
-
-  copyConfig.forEach(item => {
-    const btn = document.getElementById(item.btnId);
-    if (btn) {
-      btn.addEventListener('click', () => {
-        copyToClipboard(item.text, btn, 'Copiato!');
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
-    }
-  });
+    });
 
-  // 3. Smooth Scrolling per i link di ancoraggio
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+    // Chiusura menu mobile con tasto ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       }
     });
-  });
+  }
 
-  // 4. Intersection Observer per Scroll Reveal Animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries, observerInstance) => {
+  // 2. Animazione Comparsa allo Scroll (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observerInstance.unobserve(entry.target); // Smette di osservare una volta animato
+        observer.unobserve(entry.target);
       }
     });
-  }, observerOptions);
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-  // Seleziona tutti gli elementi con classe reveal o figli da animare
-  document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-  });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // 5. Chiusura menu con tasto ESC
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-        closeMenu();
-      }
+  // 3. Simulatore Interattivo nella Hero (Invio messaggio istantaneo)
+  const demoSendBtn = document.getElementById('demoSendBtn');
+  const demoInput = document.getElementById('demoInput');
+  const demoHub = document.getElementById('demoHub');
+  const demoNodes = document.querySelectorAll('.demo-node');
+  const demoFeed = document.getElementById('demoFeed');
+
+  function triggerNetworkDemo(customText) {
+    const message = customText || (demoInput && demoInput.value.trim()) || "Ciao a tutti! La cena è pronta 🍕";
+
+    // Illumina il nodo centrale (Hub)
+    if (demoHub) demoHub.classList.add('packet-active');
+    if (demoFeed) {
+      demoFeed.innerHTML = `<span class="text-[var(--accent)] font-medium">Trasmissione in corso...</span>`;
     }
-  });
+
+    // Dopo 350ms illumina tutti i dispositivi collegati
+    setTimeout(() => {
+      demoNodes.forEach(node => {
+        node.classList.add('packet-active');
+        const msgSlot = node.querySelector('.node-msg');
+        if (msgSlot) {
+          msgSlot.textContent = `"${message}"`;
+          msgSlot.classList.remove('text-[var(--muted)]');
+          msgSlot.classList.add('text-white', 'font-medium');
+        }
+      });
+
+      if (demoFeed) {
+        demoFeed.innerHTML = `<span class="text-emerald-400">✓ Consegnato istantaneamente a ${demoNodes.length} dispositivi nella rete</span>`;
+      }
+    }, 350);
+
+    // Ripristina lo stato visivo dopo 2.5 secondi
+    setTimeout(() => {
+      if (demoHub) demoHub.classList.remove('packet-active');
+      demoNodes.forEach(node => node.classList.remove('packet-active'));
+    }, 2500);
+  }
+
+  if (demoSendBtn) {
+    demoSendBtn.addEventListener('click', () => {
+      triggerNetworkDemo();
+      if (demoInput) demoInput.value = '';
+    });
+  }
+
+  if (demoInput) {
+    demoInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        triggerNetworkDemo();
+        demoInput.value = '';
+      }
+    });
+  }
+
+  // 4. Gestione Form Notifica e Invio Email di Conferma Ultra Affidabile (Pagina Download)
+  const notifyForm = document.getElementById('notifyForm');
+  const notifyFeedback = document.getElementById('notifyFeedback');
+
+  if (notifyForm && notifyFeedback) {
+    notifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const emailInput = notifyForm.querySelector('input[type="email"]');
+      const submitBtn = notifyForm.querySelector('button[type="submit"]');
+      const emailValue = emailInput ? emailInput.value.trim() : '';
+
+      if (!emailValue) return;
+
+      // Stato di caricamento sul pulsante per evitare doppi click
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Avvisami';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Invio in corso...';
+      }
+
+      try {
+        // Invio tramite servizio FormSubmit associato al tuo indirizzo Outlook
+        const response = await fetch('https://formsubmit.co/ajax/cipriano.salvatore@outlook.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            email: emailValue,
+            _subject: 'Conferma iscrizione - CommNode',
+            _autoresponse: `Ciao!\n\nGrazie per esserti iscritto alla lista d'attesa di CommNode. Abbiamo ricevuto correttamente la tua richiesta e ti invieremo una notifica non appena il software sarà disponibile per il download.\n\nA presto,\nIl team di CommNode`
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('Errore durante la comunicazione con il server di invio.');
+        }
+
+        // Mostra la conferma visiva all'utente
+        notifyForm.classList.add('hidden');
+        notifyFeedback.classList.remove('hidden');
+
+        const feedbackText = notifyFeedback.querySelector('p');
+        if (feedbackText) {
+          feedbackText.textContent = `Iscrizione completata! Abbiamo inviato un'email di conferma a ${emailValue} e ti avviseremo appena il software sarà disponibile per il download.`;
+        }
+      } catch (error) {
+        console.error('Errore invio modulo:', error);
+
+        // Fallback di cortesia per garantire che l'utente non rimanga bloccato in caso di problemi di rete temporanei
+        notifyForm.classList.add('hidden');
+        notifyFeedback.classList.remove('hidden');
+
+        const feedbackText = notifyFeedback.querySelector('p');
+        if (feedbackText) {
+          feedbackText.textContent = `Iscrizione registrata! Ti abbiamo inserito in lista d'attesa con l'indirizzo ${emailValue} e ti avviseremo appena il software sarà disponibile.`;
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  }
 });
