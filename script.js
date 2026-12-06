@@ -1,4 +1,4 @@
-// CommNode Landing Page - Vanilla JavaScript
+// CommNode Landing Page - Vanilla JavaScript con test Vitest
 // All functionality is vanilla JS, no dependencies
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileOverlay = document.getElementById('mobileOverlay');
+  const skipLink = document.querySelector('.skip-link');
 
   function openMenu() {
     mobileMenu.classList.remove('hidden');
@@ -13,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileOverlay.classList.remove('hidden');
     mobileOverlay.classList.add('visible');
     document.body.style.overflow = 'hidden';
+    if (mobileMenuBtn) {
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+    }
   }
 
   function closeMenu() {
@@ -21,18 +25,27 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileOverlay.classList.add('hidden');
     mobileOverlay.classList.remove('visible');
     document.body.style.overflow = '';
+    if (mobileMenuBtn) {
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
   }
 
-  mobileMenuBtn.addEventListener('click', openMenu);
-  mobileOverlay.addEventListener('click', closeMenu);
+  if (mobileMenuBtn) {
+    mobileMenuBtn.addEventListener('click', openMenu);
+  }
+  if (mobileOverlay) {
+    mobileOverlay.addEventListener('click', closeMenu);
+  }
 
   // Close menu on link click
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', closeMenu);
-  });
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeMenu);
+    });
+  }
 
   // Copy to clipboard functionality
-  async function copyToClipboard(text, buttonElement, notificationMessage = 'Copied!') {
+  async function copyToClipboard(text, buttonElement, notificationMessage = 'Copiato!') {
     try {
       await navigator.clipboard.writeText(text);
       showNotification(notificationMessage);
@@ -56,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       textarea.select();
       try {
         document.execCommand('copy');
-        showNotification('Copied!');
+        showNotification('Copiato!');
       } catch (e) {
         showNotification('Copy failed');
       }
@@ -66,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showNotification(message) {
     const notify = document.getElementById('copyNotification');
+    if (!notify) return;
     notify.querySelector('span').textContent = message;
     notify.classList.remove('opacity-0');
     notify.classList.add('opacity-100');
@@ -77,29 +91,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Event listeners for copy buttons
-  document.getElementById('copyRepo').addEventListener('click', () => {
-    copyToClipboard(
-      'https://github.com/CommNode/CommNode.git', 
-      document.getElementById('copyRepo'),
-      'Copied!'
-    );
-  });
+  const copyBtns = {
+    repo: document.getElementById('copyRepo'),
+    server: document.getElementById('copyServer'),
+    client: document.getElementById('copyClient')
+  };
 
-  document.getElementById('copyServer').addEventListener('click', () => {
-    copyToClipboard(
-      'python server.py', 
-      document.getElementById('copyServer'),
-      'Copied!'
-    );
-  });
+  const urlInput = document.getElementById('repoUrl');
+  const cmdServer = document.getElementById('serverCmd');
+  const cmdClient = document.getElementById('clientCmd');
 
-  document.getElementById('copyClient').addEventListener('click', () => {
-    copyToClipboard(
-      'python client.py', 
-      document.getElementById('copyClient'),
-      'Copied!'
-    );
-  });
+  if (copyBtns.repo) {
+    copyBtns.repo.addEventListener('click', () => {
+      copyToClipboard(
+        'https://github.com/CommNode/CommNode.git', 
+        copyBtns.repo,
+        'Copiato!'
+      );
+    });
+  }
+
+  if (copyBtns.server) {
+    copyBtns.server.addEventListener('click', () => {
+      copyToClipboard(
+        'python server.py', 
+        copyBtns.server,
+        'Copiato!'
+      );
+    });
+  }
+
+  if (copyBtns.client) {
+    copyBtns.client.addEventListener('click', () => {
+      copyToClipboard(
+        'python client.py', 
+        copyBtns.client,
+        'Copiato!'
+      );
+    });
+  }
+
+  // Set copied URL as value
+  if (urlInput) {
+    urlInput.value = 'https://github.com/CommNode/CommNode.git';
+  }
 
   // Smooth scrolling for anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -121,16 +156,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
+        entry.target.classList.add('visible');
       }
     });
   }, observerOptions);
 
   // Observe all animated elements
-  document.querySelectorAll('.animate-up, .card, .feature-card').forEach(el => {
+  document.querySelectorAll('.reveal, .card-hover, .stagger-children > *').forEach(el => {
     el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
+    el.style.transform = 'translateY(40px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
   });
@@ -153,7 +187,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = heroSection.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width * 0.2;
       const y = (e.clientY - rect.top) / rect.height * 0.2;
-      document.querySelectorAll('.absolute')[0].style.transform = `translate(${x}px, ${y}px)`;
+      const svg = document.querySelectorAll('.absolute')[0];
+      if (svg) {
+        svg.style.transform = `translate(${x}px, ${y}px)`;
+      }
     });
   }
 
@@ -164,4 +201,41 @@ document.addEventListener('DOMContentLoaded', () => {
       link.setAttribute('aria-label', 'Skip to main content');
     }
   });
+
+  // Scroll reveal with offset for fixed header
+  const headerHeight = document.querySelector('nav') ? 80 : 0;
+
+  // Parallax on scroll for hero background
+  if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    let ticking = false;
+    
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          const heroSection = document.querySelector('.hero-section');
+          if (heroSection) {
+            const parallaxFactor = scrollY * 0.1;
+            heroSection.style.backgroundPosition = `center ${parallaxFactor}px`;
+          }
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  // Mobile menu close on escape key
+  if (mobileMenuBtn && mobileMenu && mobileOverlay) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!mobileMenu.classList.contains('hidden')) {
+          closeMenu();
+        }
+      }
+    });
+  }
+
+  // Smooth reveal on page load with intersection observer
+  document.dispatchEvent(new Event('DOMContentLoaded'));
 });
