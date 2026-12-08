@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scarica CommNode — Prossimamente Disponibile</title>
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <title>Scarica CommNode</title>
+    <link rel="icon" type="image/png" href="../Logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,16 +16,13 @@
     <header class="pt-6 px-6">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
             <a href="../index.html" class="flex items-center gap-3 text-xl font-bold tracking-tight">
-                <div class="w-9 h-9 rounded-xl bg-[var(--accent-dim)] border border-[var(--accent)]/40 flex items-center justify-center text-[var(--accent)]">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                        <circle cx="12" cy="12" r="3"/>
-                        <path d="M12 2v4m0 12v4M2 12h4m12 0h4m-2.93-7.07-2.83 2.83m-8.48 8.48-2.83 2.83m0-14.14 2.83 2.83m8.48 8.48 2.83 2.83"/>
-                    </svg>
+                <div class="w-9 h-9 rounded-xl bg-[var(--accent-dim)] border border-[var(--accent)]/40 flex items-center justify-center overflow-hidden">
+                    <img src="../Logo.png" alt="CommNode Logo" class="w-full h-full object-cover">
                 </div>
                 <span>Comm<span class="text-[var(--accent)]">Node</span></span>
             </a>
 
-            <a href="/index.html" class="btn-glass px-4 py-2 rounded-xl text-sm flex items-center gap-2">
+            <a href="../index.html" class="btn-glass px-4 py-2 rounded-xl text-sm flex items-center gap-2">
                 <span>←</span> Torna alla Home
             </a>
         </div>
@@ -48,46 +45,104 @@
                 </svg>
             </div>
 
-            <!-- Stato Rilascio -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                Download non ancora disponibile
+            <!-- Stato Rilascio (aggiornato dallo script) -->
+            <div id="statusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
+                <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="statusText">Controllo disponibilità…</span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 text-gradient">
-                Stiamo preparando il lancio ufficiale
+            <h1 id="dlTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 text-gradient">
+                Scarica CommNode
             </h1>
 
-            <p class="text-[var(--muted)] text-base sm:text-lg leading-relaxed mb-8">
-                Stiamo rifinendo gli ultimi dettagli affinché l'installazione sia immediata e alla portata di chiunque. A breve potrai scaricare CommNode direttamente da questa pagina.
+            <p id="dlSubtitle" class="text-[var(--muted)] text-base sm:text-lg leading-relaxed mb-8">
+                Sto cercando l'ultima versione disponibile…
             </p>
 
-            <!-- Barra di avanzamento visiva -->
-            <div class="max-w-md mx-auto mb-10 text-left">
-                <div class="flex justify-between text-xs font-medium mb-2">
-                    <span class="text-white">Stato preparazione versione 1.0</span>
-                    <span class="text-[var(--accent)]">90% completato</span>
-                </div>
-                <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden border border-white/10">
-                    <div class="h-full bg-gradient-to-r from-[var(--accent)] to-blue-500 rounded-full" style="width: 90%;"></div>
-                </div>
+            <!-- Pulsante principale (visibile solo se esiste un pacchetto per il tuo sistema) -->
+            <div id="mainCta" class="hidden mb-10">
+                <a id="mainBtn" href="#" class="btn-glow inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-base sm:text-lg">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span id="mainBtnLabel">Scarica</span>
+                </a>
+                <p id="mainMeta" class="text-xs text-[var(--muted)] mt-3"></p>
+                <p class="text-xs text-[var(--muted)] mt-1">Gratuito · nessun account e nessuna registrazione</p>
             </div>
 
-            <!-- Piattaforme previste (disabilitate con eleganza) -->
+            <!-- Piattaforme -->
             <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-10">
-                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                <a id="plat-windows" aria-disabled="true" tabindex="-1" class="plat-card block p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60 pointer-events-none transition">
                     <div class="text-sm font-semibold text-white">Windows</div>
-                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
-                </div>
-                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                    <div class="plat-note text-[11px] text-[var(--muted)]">In arrivo</div>
+                </a>
+                <a id="plat-macos" aria-disabled="true" tabindex="-1" class="plat-card block p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60 pointer-events-none transition">
                     <div class="text-sm font-semibold text-white">macOS</div>
-                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
-                </div>
-                <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60">
+                    <div class="plat-note text-[11px] text-[var(--muted)]">In arrivo</div>
+                </a>
+                <a id="plat-linux" aria-disabled="true" tabindex="-1" class="plat-card block p-3 rounded-xl bg-white/[0.03] border border-white/10 opacity-60 pointer-events-none transition">
                     <div class="text-sm font-semibold text-white">Linux</div>
-                    <div class="text-[11px] text-[var(--muted)]">In arrivo</div>
-                </div>
+                    <div class="plat-note text-[11px] text-[var(--muted)]">In arrivo</div>
+                </a>
             </div>
+
+            <!-- Istruzioni di installazione (compaiono solo per i sistemi disponibili) -->
+            <div id="installHelp" class="hidden max-w-md mx-auto text-left space-y-3 mb-8">
+                <h2 class="text-sm font-semibold text-white uppercase tracking-wider">Come installare</h2>
+
+                <div id="help-windows" class="hidden p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                    <div class="text-sm font-semibold text-white mb-2">Windows</div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-[var(--muted)] leading-relaxed">
+                        <li>Apri il file scaricato (di solito è nella cartella <em>Download</em>).</li>
+                        <li>Se compare «Windows ha protetto il PC», clicca <em>Maggiori informazioni</em> e poi <em>Esegui comunque</em>.</li>
+                        <li>Segui la procedura guidata cliccando <em>Avanti</em>.</li>
+                    </ol>
+                </div>
+
+                <div id="help-macos" class="hidden p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                    <div class="text-sm font-semibold text-white mb-2">macOS</div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-[var(--muted)] leading-relaxed">
+                        <li>Apri il file scaricato.</li>
+                        <li>Trascina CommNode nella cartella <em>Applicazioni</em>.</li>
+                        <li>La prima volta fai clic destro (o Ctrl + clic) sull'icona, scegli <em>Apri</em> e conferma.</li>
+                    </ol>
+                </div>
+
+                <div id="help-linux" class="hidden p-4 rounded-xl bg-white/[0.03] border border-white/10">
+                    <div class="text-sm font-semibold text-white mb-2">Linux</div>
+                    <ol class="list-decimal list-inside space-y-1 text-xs text-[var(--muted)] leading-relaxed">
+                        <li>Clic destro sul file scaricato → <em>Proprietà</em> → <em>Permessi</em>.</li>
+                        <li>Attiva «Consenti l'esecuzione del file come programma».</li>
+                        <li>Fai doppio clic sul file per avviare CommNode.</li>
+                    </ol>
+                    <details class="mt-2">
+                        <summary class="text-[11px] text-[var(--muted)] cursor-pointer hover:text-[var(--accent)]">Preferisci il terminale?</summary>
+                        <code id="linuxCmd" class="block mt-2 p-2 rounded-lg bg-black/40 text-[11px] text-[var(--accent)] overflow-x-auto whitespace-nowrap">chmod +x CommNode-Linux-x86_64.AppImage &amp;&amp; ./CommNode-Linux-x86_64.AppImage</code>
+                    </details>
+                </div>
+
+                <p class="text-[11px] text-[var(--muted)] leading-relaxed">
+                    Gli avvisi di sicurezza compaiono perché CommNode è un programma indipendente, non ancora firmato digitalmente.
+                </p>
+            </div>
+
+            <!-- Link secondari (discreti, pensati per chi è del mestiere) -->
+            <div id="extraLinks" class="hidden flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[var(--muted)]/80">
+                <span>Per sviluppatori:</span>
+                <a id="notesLink" href="#" class="hover:text-[var(--accent)] transition" target="_blank" rel="noopener noreferrer">Note di rilascio</a>
+                <a href="https://github.com/cipriano-salvatore/CommNode/releases" class="hover:text-[var(--accent)] transition" target="_blank" rel="noopener noreferrer">Tutte le versioni</a>
+                <a id="sumsLink" href="#" class="hidden hover:text-[var(--accent)] transition" target="_blank" rel="noopener noreferrer">Checksum SHA-256</a>
+            </div>
+
+            <noscript>
+                <p class="text-sm text-[var(--muted)] mt-6">
+                    Per scaricare CommNode abilita JavaScript oppure visita direttamente la
+                    <a href="https://github.com/cipriano-salvatore/CommNode/releases" class="text-[var(--accent)] underline" target="_blank" rel="noopener noreferrer">pagina delle release su GitHub</a>.
+                </p>
+            </noscript>
         </div>
     </main>
 
@@ -97,5 +152,8 @@
     </footer>
 
     <script src="../script/script.js"></script>
+
+    <!-- Logica di download: legge l'ultima release da GitHub -->
+    <script src="../script/download.js"></script>
 </body>
 </html>
