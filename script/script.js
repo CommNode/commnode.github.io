@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Illumina il nodo centrale (Hub)
     if (demoHub) demoHub.classList.add('packet-active');
     if (demoFeed) {
-      demoFeed.innerHTML = `<span class="text-[var(--accent)] font-medium">Trasmissione in corso...</span>`;
+      demoFeed.innerHTML = `<span class="text-accent font-medium">Trasmissione in corso...</span>`;
     }
 
     // Dopo 350ms illumina tutti i dispositivi collegati
