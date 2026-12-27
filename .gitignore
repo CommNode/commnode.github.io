@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build & temporary artifacts
+dist/
+build/
+.cache/
+.parcel-cache/
+.next/
+out/
+coverage/
+*.log
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# WebStorm / JetBrains (ignora tutta la cartella)
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
