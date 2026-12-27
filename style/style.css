@@ -5,183 +5,184 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #07090e;
-  --bg-subtle: #0e121b;
-  --fg: #f8fafc;
-  --muted: #94a3b8;
-  --accent: #00f5d4;
-  --accent-secondary: #3b82f6;
-  --accent-dim: rgba(0, 245, 212, 0.12);
-  --card: rgba(20, 26, 38, 0.7);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(0, 245, 212, 0.4);
+    --bg: #07090e;
+    --bg-subtle: #0e121b;
+    --fg: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #00f5d4;
+    --accent-secondary: #3b82f6;
+    --accent-dim: rgba(0, 245, 212, 0.12);
+    --card: rgba(20, 26, 38, 0.7);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(0, 245, 212, 0.4);
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: var(--bg);
-    color: var(--fg);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-  body {
-    overflow-x: hidden;
-    background-image:
-            radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
-            radial-gradient(circle at 85% 60%, rgba(59, 130, 246, 0.08) 0%, transparent 45%);
-  }
+    body {
+        overflow-x: hidden;
+        background-image: radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 60%, rgba(59, 130, 246, 0.08) 0%, transparent 45%);
+    }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--bg);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border-radius: 99px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
-  }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 99px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+    }
 }
 
 /* Classi di supporto per accent e bordi */
 .bg-accent {
-  background-color: var(--accent);
+    background-color: var(--accent);
 }
 
 .bg-accent-dim {
-  background-color: var(--accent-dim);
+    background-color: var(--accent-dim);
 }
 
 .text-accent {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 .border-accent-30 {
-  border-color: rgba(0, 245, 212, 0.3);
+    border-color: rgba(0, 245, 212, 0.3);
 }
 
 .border-accent-40 {
-  border-color: rgba(0, 245, 212, 0.4);
+    border-color: rgba(0, 245, 212, 0.4);
 }
 
 .focus\:border-accent:focus {
-  border-color: var(--accent);
+    border-color: var(--accent);
 }
 
 .selection\:bg-accent ::selection,
 .selection\:bg-accent::selection {
-  background-color: var(--accent);
-  color: #000000;
+    background-color: var(--accent);
+    color: #000000;
 }
 
 /* Griglia sottile di sfondo */
 .bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-          linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    background-size: 40px 40px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
 }
 
 /* Testo con sfumatura brillante */
 .text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* Glass Card con effetto luce al passaggio del mouse */
 .glass-card {
-  background: var(--card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .glass-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-  box-shadow: 0 20px 40px -15px rgba(0, 245, 212, 0.12);
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: 0 20px 40px -15px rgba(0, 245, 212, 0.12);
 }
 
 /* Pulsanti principali */
 .btn-glow {
-  background: linear-gradient(135deg, var(--accent) 0%, #00c4a9 100%);
-  color: #04070a;
-  font-weight: 600;
-  box-shadow: 0 0 25px rgba(0, 245, 212, 0.35);
-  transition: all 0.25s ease;
+    background: linear-gradient(135deg, var(--accent) 0%, #00c4a9 100%);
+    color: #04070a;
+    font-weight: 600;
+    box-shadow: 0 0 25px rgba(0, 245, 212, 0.35);
+    transition: all 0.25s ease;
 }
 
 .btn-glow:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 35px rgba(0, 245, 212, 0.55);
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(0, 245, 212, 0.55);
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--fg);
-  font-weight: 500;
-  backdrop-filter: blur(8px);
-  transition: all 0.25s ease;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--fg);
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
 }
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
 }
 
 /* Animazione Pulse Radar per nodi di rete */
 @keyframes pulseRing {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.6);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 18px rgba(0, 245, 212, 0);
-  }
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(0, 245, 212, 0);
-  }
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 245, 212, 0.6);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 18px rgba(0, 245, 212, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 245, 212, 0);
+    }
 }
 
 .node-pulse {
-  animation: pulseRing 2.8s infinite cubic-bezier(0.66, 0, 0, 1);
+    animation: pulseRing 2.8s infinite cubic-bezier(0.66, 0, 0, 1);
 }
 
 /* Animazione impalcatura reveal allo scroll */
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Onda luminosa quando parte un messaggio nella demo */
 .packet-active {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 25px rgba(0, 245, 212, 0.4) !important;
-  transform: scale(1.03);
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 25px rgba(0, 245, 212, 0.4) !important;
+    transform: scale(1.03);
 }

@@ -5,9 +5,9 @@
 
     // I pacchetti vengono riconosciuti dall'estensione, quindi il nome esatto del file non conta.
     const PLATFORMS = {
-        windows: { label: 'Windows', test: /\.(exe|msi)$/i },
-        macos:   { label: 'macOS',   test: /\.(dmg|pkg)$/i },
-        linux:   { label: 'Linux',   test: /\.(appimage|deb|rpm)$/i }
+        windows: {label: 'Windows', test: /\.(exe|msi)$/i},
+        macos: {label: 'macOS', test: /\.(dmg|pkg)$/i},
+        linux: {label: 'Linux', test: /\.(appimage|deb|rpm)$/i}
     };
 
     const $ = (id) => document.getElementById(id);
@@ -38,7 +38,7 @@
 
         const styles = {
             warn: ['bg-amber-500/10', 'border-amber-500/30', 'text-amber-300', 'bg-amber-400'],
-            ok:   ['bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-emerald-400']
+            ok: ['bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-emerald-400']
         };
 
         Object.values(styles).flat().forEach((c) => {
@@ -204,7 +204,7 @@
         if (extraLinks) extraLinks.classList.remove('hidden');
     }
 
-    fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    fetch(API, {headers: {'Accept': 'application/vnd.github+json'}})
         .then((r) => {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.json();
